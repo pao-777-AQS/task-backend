@@ -1,0 +1,25 @@
+# ============================================================
+# backend/.gitignore
+# Archivos que NO deben subirse a GitHub
+# ============================================================
+
+# Dependencias de Node — se instalan con "npm install"
+node_modules/
+
+# Variables de entorno — contienen datos sensibles (contraseñas, URLs)
+# NUNCA subas este archivo a GitHub
+.env
+.env.local
+.env.production
+
+# Logs de errores
+*.log
+npm-debug.log*
+
+# Sistema operativo
+.DS_Store         # Mac
+Thumbs.db         # Windows
+
+# Archivos temporales
+*.tmp
+.cache/

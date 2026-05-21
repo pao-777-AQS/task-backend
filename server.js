@@ -13,10 +13,34 @@ const taskRoutes = require('./routes/tasks');
 const app = express();
 
 // ── Middlewares ──────────────────────────────────────────────
-// cors: permite que Angular (puerto 4200) hable con Express (3000)
+// cors: permite que Angular hable con Express
+// En desarrollo: localhost:4200
+// En producción: la URL de Vercel donde está desplegado el frontend
+const allowedOrigins = [
+  'http://localhost:4200',
+  // ⚠️ Reemplaza esto con tu URL real de Vercel después de desplegar:
+  'https://task-prioritizer-frontend.vercel.app',
+  // También puedes poner un wildcard de Vercel para previews:
+  /https:\/\/.*\.vercel\.app$/
+];
+
 app.use(cors({
-  origin: 'http://localhost:4200',
-  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  origin: function (origin, callback) {
+    // Permitir peticiones sin origen (Postman, curl, Railway health checks)
+    if (!origin) return callback(null, true);
+
+    const allowed = allowedOrigins.some(o =>
+      typeof o === 'string' ? o === origin : o.test(origin)
+    );
+
+    if (allowed) {
+      callback(null, true);
+    } else {
+      console.warn('CORS bloqueado para origen:', origin);
+      callback(new Error('No permitido por CORS'));
+    }
+  },
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
   allowedHeaders: ['Content-Type']
 }));
 
